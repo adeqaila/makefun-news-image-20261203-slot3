@@ -1192,10 +1192,9 @@ GRID = [
      "via Tianjin.",
      "VISIT ENDS", "REUTERS · AP", "CONFIRMED", scene_kim),
     (10, "BUKAVU · DR CONGO",
-     "1,725 cross into Burundi from South Kivu",
-     "1,725 fled the IRC route into Burundi; the ICRC is tracking the "
-     "arrivals.",
-     "1,725 IN 72H", "IRC · ICRC", "REPORTED", scene_congo),
+     "±6,000 cross into Burundi from South Kivu",
+     "±6,000 had crossed into Burundi by 2 Dec, local officials say.",
+     "±6,000 BY 2 DEC", "AP", "REPORTED", scene_congo),
     (11, "BRASÍLIA · BRAZIL",
      "Congress enacts security Amendment 142/2026",
      "Amendment 142/2026 sets up integrated policing against gang bosses.",

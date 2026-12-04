@@ -31,8 +31,8 @@ everywhere: 29 stories, 13 scenes, 16 briefs, 13 regions.
 - **10 more scenes**: US jobless claims fall to 181,000 (lowest since
   1969), EU curbs Russian visas in 8 steps, Huang grilled 12 hours in the
   Senate chip hearing, Gaza winter storm / 4,902 families, Nepal declares
-  3,915 flood missing dead, Kim wraps a 3-day Beijing visit, 1,725 flee
-  South Kivu into Burundi in 72 hours, Congress enacts security Amendment
+  3,915 flood missing dead, Kim wraps a 3-day Beijing visit, ±6,000 cross
+  into Burundi by 2 Dec (AP via local officials), Congress enacts security Amendment
   142/2026, M5.3 quake off Mackay felt along 1,100 km, Europa Clipper
   20:14 UTC.
 - **16 briefs** in ALSO, numbered 14–29, following the leading entry's set:
