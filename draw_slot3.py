@@ -1221,7 +1221,7 @@ BRIEFS = [
     ("DENMARK", "Denmark 10th to join France nuclear pact", "REUTERS"),
     ("HAITI", "Troops retake Carrefour plant held 3 years", "WASH. POST"),
     ("US POLICY", "Trump signs bipartisan bill, 249–176", "GUARDIAN"),
-    ("ARGENTINA", "BHP, Lundin approve $1.7B copper project", "BHP"),
+    ("ARGENTINA", "BHP, Lundin approve $8.7B Vicuña copper project", "BHP"),
     ("OIL", "Brent falls 2.5% to $92.94", "RIGZONE"),
     ("MARKETS", "Nasdaq +0.3%, Dow −0.2% on Thursday", "NASDAQ"),
     ("JAPAN", "Yen breaks 161; US–Japan FX talks", "TREASURY"),

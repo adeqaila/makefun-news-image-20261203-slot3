@@ -39,7 +39,7 @@ everywhere: 29 stories, 13 scenes, 16 briefs, 13 regions.
   El Niño strongest since 1950, Houthi debris injures 4 in Riyadh, EU
   blames Meta (6% fine risk), Denmark joins the France nuclear pact, Haiti
   retakes the Carrefour plant, Trump signs the bipartisan bill 249–176,
-  BHP/Lundin $1.7B copper project, Brent $92.94, Nasdaq/Dow, yen 161,
+  BHP/Lundin $8.7B Vicuña copper project, Brent $92.94, Nasdaq/Dow, yen 161,
   six MPs back Eisenkot, Hezbollah fans clash in Beirut, Guards claim 1
   tanker mined (US doubts), Muhyiddin freed of 1 sedition charge,
   Ethiopia presidency overhaul, Sindarov leads 5–3. Every one with a named
