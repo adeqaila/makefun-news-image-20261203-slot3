@@ -1,4 +1,4 @@
-// main.ts — entry program for make.fun news-image-20261203 (slot 3).
+// main.ts — entry program for make.fun news-image-20261203 (slot 3, v4).
 // Copies the committed entry.png into the output directory and verifies
 // the copy is the same size. Deterministic: the image itself is a fixed
 // file, so both runs write identical bytes.

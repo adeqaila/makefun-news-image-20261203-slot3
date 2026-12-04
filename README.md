@@ -8,31 +8,48 @@ Slot 3 entry for make.fun `news-image-20261203`: "Sum up 3 December's world
 news in one image" ($100, 50 paid places, deadline 5 Dec 2026 07:00 WIB).
 Slot 3 REPLACES slot 2 (ATLAS, map-led) on the board — it is built to beat it.
 
-## The page — front page, top-1 system
+## The page — front page, top-1 visual system in full
 
 One broadsheet page — "The World in One Day" — drawn programmatically with
 PIL + Liberation fonts from **29 stories** (13 drawn scenes + 16 briefs),
 all verified against reporting of Thursday 3 December 2026. The composition
-follows the front-page system of the day's leading entry: a navy masthead
-with the date as the giant title, a black ticker, a six-number strip, three
-lead cards (Kyiv widest), a 5×2 grid of numbered scene cards, a bottom zone
-split between a pinned dot-matrix map and a two-column ALSO block, a
-DATE CHECK strip, and a footer with the status legend.
+follows the visual system of the day's leading entry in full: a navy
+masthead with the date as the giant title, a black ticker, a six-number
+strip with superscript story refs, a THURSDAY IN UTC timeline strip, three
+lead cards (Kyiv widest), a 5×2 grid of numbered scene cards, a bottom
+tier split between a pinned dot-matrix map and a two-column ALSO block,
+and TWO verification strips — an orange DATE CHECK band (every item dated)
+plus a separate EXCLUDED strip — and a footer with the status legend.
+Every source line carries the "3 Dec ·" prefix, and the counts agree
+everywhere: 29 stories, 13 scenes, 16 briefs, 13 regions.
 
-- **3 leads**: Kyiv mall drone strike (5 killed, 31 hurt — toll rose from
-  four), November averages +2.05°C (first month past 2°C), India votes
-  177–65 to grow its lower house to 850 seats — each with WHY IT MATTERS,
-  two named sources, a status chip.
+- **3 leads**: Kyiv mall drone strike, killing 5 city-wide (4 at the Oasis
+  mall, 1 elsewhere in Kyiv; 31 hurt, 19 in hospital — KMVA/Klitschko
+  12:14–12:29), November averages +2.05°C (Copernicus — first month past
+  2°C), India's 850-seat plan advances; states to ratify — each with WHY IT
+  MATTERS, two named sources, a status chip.
 - **10 more scenes**: US jobless claims fall to 181,000 (lowest since
-  1969), EU agrees 8 steps to curb Russian visas, Nvidia chips at the
-  centre of US curbs, Gaza winter storm / 4,902 families, Nepal declares
-  3,915 flood missing dead, Kim's Beijing visit, 1,725 flee South Kivu
-  into Burundi in 72 hours, Congress enacts security Amendment 142/2026,
-  M5.3 quake off Mackay felt along 1,100 km, Europa Clipper 20:14 UTC.
-- **16 briefs** in ALSO, numbered 14–29, every one with a named source.
-- **DATE CHECK** records what is NOT 3 December (Kyiv's 24 dead, the
-  25-dead tally, Ituri since 19 Nov, Buffett died 1 Dec) so nothing
-  stale is counted as the day's news.
+  1969), EU curbs Russian visas in 8 steps, Huang grilled 12 hours in the
+  Senate chip hearing, Gaza winter storm / 4,902 families, Nepal declares
+  3,915 flood missing dead, Kim wraps a 3-day Beijing visit, 1,725 flee
+  South Kivu into Burundi in 72 hours, Congress enacts security Amendment
+  142/2026, M5.3 quake off Mackay felt along 1,100 km, Europa Clipper
+  20:14 UTC.
+- **16 briefs** in ALSO, numbered 14–29, following the leading entry's set:
+  El Niño strongest since 1950, Houthi debris injures 4 in Riyadh, EU
+  blames Meta (6% fine risk), Denmark joins the France nuclear pact, Haiti
+  retakes the Carrefour plant, Trump signs the bipartisan bill 249–176,
+  BHP/Lundin $1.7B copper project, Brent $92.94, Nasdaq/Dow, yen 161,
+  six MPs back Eisenkot, Hezbollah fans clash in Beirut, Guards claim 1
+  tanker mined (US doubts), Muhyiddin freed of 1 sedition charge,
+  Ethiopia presidency overhaul, Sindarov leads 5–3. Every one with a named
+  source.
+- **DATE CHECK** records what is NOT 3 December (29 Nov Spain vote, 30
+  Nov Duterte trial, 1 Dec Estonia crossings shut, 2 Dec Kyiv blast, MLB
+  lockout) so nothing stale is counted as the day's news.
+- **EXCLUDED** lists look-alikes that are not 3 December at all (Ituri
+  ~50,000 since 19 Nov; Sri Lanka 355 flood dead, Dec 2025; the IRGC
+  5-tanker claim of 1 Dec) — none of them appears as a story on the page.
 
 ## Run it
 
@@ -47,15 +64,13 @@ same bytes both times (the image is a fixed file).
 
 ## Files
 
-- `entry.png` — the entry image (1024×1024, 237,036 bytes).
+- `entry.png` — the entry image (1024×1024).
 - `main.ts` — the entry program (copies `entry.png` to the output dir).
 - `draw_slot3.py` — the renderer (PIL; all scenes, layout and wording
   written here from scratch).
 
 ## Numbers
 
-- 29 stories, 13 drawn scenes, 16 briefs.
-- entry.png 237,036 bytes (slot 2 ATLAS: 182,269 bytes — smaller is the
-  tie-break if win rates tie).
-- Render bottom 1020 / 1024; deterministic (two renders byte-identical,
-  sha256 `a3728227…`); `main.ts` run twice byte-identical.
+- 29 stories, 13 drawn scenes, 16 briefs, 13 regions.
+- Render deterministic (two renders byte-identical); `main.ts` run twice
+  byte-identical.

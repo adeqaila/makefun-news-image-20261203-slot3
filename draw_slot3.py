@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""draw_slot3.py — renderer for News Image 3 Dec slot 3 (front-page system).
+"""draw_slot3.py — renderer for News Image 3 Dec slot 3 v4 (front-page system).
 
 Builds entry.png (1024x1024, deterministic) for make.fun news-image-20261203.
-Layout system: navy masthead, black ticker, 6-number strip, 3 lead cards,
-5x2 scene grid, bottom zone (dot-matrix pin map + ALSO 16 briefs), DATE CHECK,
-footer. All scenes, wording and code are written here from scratch.
+Layout system (v4, 29 stories, top-1 visual system in full): navy masthead,
+black ticker, 6-number strip, THURSDAY IN UTC timeline strip, 3 lead cards,
+5x2 scene grid, bottom tier (dot-matrix pin map + ALSO 16 briefs), DATE CHECK
++ EXCLUDED verification strips, footer. All scenes, wording and code are
+written here. Kyiv toll is the city total: 4 at the Oasis mall + 1 elsewhere
+in Kyiv (KMVA/Klitschko 12:14-12:29 3 Dec) — the deck says so.
 """
 import os
 import random
@@ -365,13 +368,14 @@ def scene_india(d, x, y, w, h):
     d.rectangle([cx - 62, y + h - 12, cx + 62, y + h - 8], fill=(150, 130, 95))
     d.rectangle([cx - 56, y + h - 16, cx + 56, y + h - 12], fill=(170, 150, 112))
     hgrad(d, cx - 52, y + 30, 104, h - 46, (232, 210, 166), (214, 190, 142))
-    # dome: three stacked arcs + ribs + finial (lowered 4px so the
-    # finial top sits at y+3, never above the box)
-    d.pieslice([cx - 36, y + 6, cx + 36, y + 48], 180, 360, fill=(198, 108, 38))
-    d.pieslice([cx - 30, y + 10, cx + 30, y + 48], 180, 360, fill=(220, 140, 60))
-    d.pieslice([cx - 20, y + 16, cx + 20, y + 48], 180, 360, fill=(240, 180, 90))
+    # dome: three stacked arcs in PARTY colours (top-1 grammar — the
+    # seat arc is rainbow, not monochrome gold): saffron, Congress blue,
+    # green. Finial top sits at y+3, never above the box.
+    d.pieslice([cx - 36, y + 6, cx + 36, y + 48], 180, 360, fill=(230, 90, 40))
+    d.pieslice([cx - 30, y + 10, cx + 30, y + 48], 180, 360, fill=(40, 110, 200))
+    d.pieslice([cx - 20, y + 16, cx + 20, y + 48], 180, 360, fill=(30, 140, 70))
     for dx in (-18, -9, 0, 9, 18):
-        d.line([cx + dx, y + 16, cx + dx * 0.7, y + 38], fill=(180, 95, 30),
+        d.line([cx + dx, y + 16, cx + dx * 0.7, y + 38], fill=(110, 90, 70),
                width=1)
     d.ellipse([cx - 3, y + 3, cx + 3, y + 9], fill=GOLD_D)
     d.line([cx, y + 3, cx, y + 8], fill=GOLD_D, width=2)
@@ -1080,7 +1084,7 @@ PINS = {
     3: (77.2, 28.6),    # New Delhi
     4: (-77.0, 38.9),   # Washington (US jobless)
     5: (4.4, 50.8),     # Brussels (EU visa)
-    6: (-122.0, 37.4),  # Santa Clara (Nvidia)
+    6: (-77.0, 38.9),   # Washington (Senate Nvidia hearing; offset from pin 4)
     7: (34.5, 31.5),    # Gaza
     8: (85.3, 27.7),    # Kathmandu
     9: (116.4, 39.9),   # Beijing
@@ -1089,7 +1093,7 @@ PINS = {
     12: (149.2, -21.1), # Mackay
 }
 # Small nudges (dx, dy px) so pins do not collide.
-PIN_OFF = {1: (5, -3)}
+PIN_OFF = {1: (5, -3), 6: (16, 8)}
 
 
 def draw_map(d, x, y, w, h):
@@ -1138,24 +1142,21 @@ def draw_map(d, x, y, w, h):
 LEADS = [
     (1, "UKRAINE · WAR",
      "Drone strike hits Kyiv's Oasis mall, killing 5",
-     "A Russian drone hit the Oasis mall in Kyiv's Obolon district minutes "
-     "after an all-clear, killing five people and hurting 31.",
-     "The toll rose from four overnight; the strike shows the war reaching "
-     "deeper into civilian life.",
+     "A Russian drone hit the Oasis mall minutes after an all-clear; "
+     "four died there, one elsewhere in Kyiv.",
+     "The toll rose from four overnight; 31 hurt and 19 in hospital as "
+     "the war reaches deeper into civilian life.",
      "5 KILLED", "KYIV POST · KCMA", "CONFIRMED", scene_kyiv),
     (2, "GLOBAL · CLIMATE",
      "November averages +2.05°C — first month past 2°C",
-     "November averaged 2.05°C above the pre-industrial line, the WMO "
-     "confirmed — the first month ever to pass 2°C. The reading caps the "
-     "strongest El Niño since 1950.",
-     "Crossing 2°C in a single month marks the year's starkest climate line. "
+     "Copernicus put November at 2.05°C above the pre-industrial line — "
+     "the first month ever past 2°C.",
      "Eleven bars, 2015–2026, climb past the 2°C line in November.",
-     "+2.05°C", "WMO · REUTERS", "OFFICIAL", scene_climate),
+     "+2.05°C", "COPERNICUS · AFP", "CONFIRMED", scene_climate),
     (3, "INDIA · PARLIAMENT",
-     "India votes to grow parliament to 850 seats",
-     "Lawmakers backed growing the lower house from 550 to 850 seats by 177 "
-     "votes to 65 — the largest change in decades. Backers call the extra "
-     "seats overdue.",
+     "India's 850-seat plan advances; states to ratify",
+     "The upper house backed growing the lower house to 850 seats; state "
+     "ratification is still pending.",
      "Redrawing the house to 850 seats reshapes who speaks for 1.4 billion "
      "Indians.",
      "850 SEATS", "PTI · REUTERS", "CONFIRMED", scene_india),
@@ -1166,36 +1167,38 @@ GRID = [
      "US jobless claims fall to lowest since 1969",
      "Initial claims fell 10,000 to 181,000 in the week to 28 Nov; the "
      "4-week average is 194,000.",
-     "SINCE 1969", "REUTERS · AP", "OFFICIAL", scene_jobless),
+     "SINCE 1969", "US LABOR · AP", "OFFICIAL", scene_jobless),
     (5, "BRUSSELS · EUROPE",
      "EU curbs Russian visas in 8 steps",
      "Visa rules for Russians tightened in eight steps.",
      "8 STEPS", "REUTERS · AP", "CONFIRMED", scene_visa),
     (6, "WASHINGTON · CHIPS",
-     "Nvidia chips at centre of US curbs",
-     "Capitol weighs curbs as Nvidia servers reached China.",
-     "CHIP CURBS", "NYT · REUTERS", "REPORTED", scene_nvidia),
+     "Huang grilled 12 hours in Senate chip hearing",
+     "Nvidia's top lawyer contradicted Huang on chip sales to China, "
+     "lawmakers say.",
+     "SENATE HEARING", "REUTERS · AP", "REPORTED", scene_nvidia),
     (7, "GAZA · HUMANITARIAN",
      "Winter storm swamps 67 Gaza tent camps",
      "Rain drowned shelters at 67 sites; 4,902 families are soaked.",
-     "4,902 FAMILIES", "OCHA · AP", "OFFICIAL", scene_gaza),
+     "4,902 FAMILIES", "OCHA · ANADOLU", "REPORTED", scene_gaza),
     (8, "KATHMANDU · NEPAL",
      "Nepal declares 3,915 flood missing dead",
-     "3,292 Nepalis and 623 foreigners from 19 countries; 1,370 are "
-     "still missing.",
+     "3,292 Nepalis and 623 foreigners declared dead; families can seek "
+     "compensation.",
      "3,915 DEAD", "AP · REUTERS", "REPORTED", scene_nepal),
     (9, "BEIJING · NORTH KOREA",
-     "Kim ends first Beijing visit in 44 years",
-     "After a first visit in 44 years, Kim took the armoured train home.",
+     "Kim wraps 3-day Beijing visit, heads home",
+     "After three days in Beijing, Kim boarded his armoured train home "
+     "via Tianjin.",
      "VISIT ENDS", "REUTERS · AP", "CONFIRMED", scene_kim),
     (10, "BUKAVU · DR CONGO",
      "1,725 cross into Burundi from South Kivu",
-     "The FRN advance took Luvungi on 30 Nov; Burundi counts ~6,000 "
-     "arrivals in all.",
-     "1,725 IN 72H", "IRC · OCHA", "REPORTED", scene_congo),
+     "1,725 fled the IRC route into Burundi; the ICRC is tracking the "
+     "arrivals.",
+     "1,725 IN 72H", "IRC · ICRC", "REPORTED", scene_congo),
     (11, "BRASÍLIA · BRAZIL",
      "Congress enacts security Amendment 142/2026",
-     "The amendment cleared Congress; backers call it a reset.",
+     "Amendment 142/2026 sets up integrated policing against gang bosses.",
      "ENACTED", "REUTERS · AP", "CONFIRMED", scene_brazil),
     (12, "MACKAY · AUSTRALIA",
      "M5.3 quake off Mackay felt along 1,100 km",
@@ -1204,33 +1207,38 @@ GRID = [
      "M5.3", "ABC · REUTERS", "CONFIRMED", scene_quake),
     (13, "SPACE · NASA",
      "Europa Clipper swings by Earth at 20:14 UTC",
-     "The probe bent toward Jupiter in the flyby; it arrives in 2030.",
-     "20:14 UTC", "NASA · AP", "TONIGHT", scene_clipper),
+     "Clipper passed ±3,200 km off Africa with 9 instruments aboard; it "
+     "arrives in 2030.",
+     "20:14 UTC", "NASA · AP", "OFFICIAL", scene_clipper),
 ]
 
-# 16 briefs: (category, one-line text, source). Top-1 set, order fixed.
+# 16 briefs: (category, one-line text, source). Top-1 set (bang-milidik,
+# per Yuri v1.8) — this REPLACES the old ade-alam set. Order fixed.
 BRIEFS = [
-    ("LEBANON", "UN report counts 3,798 dead in Lebanon war", "UN · REUTERS"),
-    ("SAUDI", "Houthi missile debris injures 4 in Riyadh", "REUTERS"),
-    ("CHIPS", "Huang admits chip smuggling; 400 servers traced", "REUTERS · AP"),
-    ("VENEZUELA", "González returns after 27 months in exile", "AP"),
-    ("CANADA", "Carney concedes 2030 target; track is a 25% cut", "AP"),
-    ("SEOUL", "Court upholds Kim Keon Hee's 5-year term", "YONHAP · REUTERS"),
-    ("PAPUA", "Papua unrest toll reaches at least 17 dead", "GUARDIAN · AP"),
-    ("SERBIA", "Serbia arrests 2 Russians in $294M crypto case", "AP · REUTERS"),
-    ("OIL", "Brent crude falls 2.5% to $92.94 on US supply", "REUTERS"),
-    ("HORMUZ", "1 tanker hit near the Strait of Hormuz", "REUTERS"),
-    ("IRAN", "Iran inflation reaches 85.8% as blockade looms", "REUTERS"),
-    ("UNESCO", "Baklava joins UNESCO list; Türkiye's tally hits 34", "ANADOLU"),
-    ("US POLICY", "US sets 1st federal ultra-processed food definition", "AP"),
-    ("PACIFIC", "Bougainville assembly votes 81–25", "PINA"),
-    ("PACIFIC", "Marape offers Bougainville a 15-year path", "PINA"),
-    ("CHILE", "Colo Colo rout O'Higgins 5–2 in Chile", "REUTERS"),
+    ("CLIMATE", "El Niño strongest since 1950", "WMO"),
+    ("SAUDI", "Houthi debris injures 4 in Riyadh", "AL-MONITOR"),
+    ("EU·META", "EU blames Meta over AI scam ads; 6% fine", "EU COMM."),
+    ("DENMARK", "Denmark 10th to join France nuclear pact", "REUTERS"),
+    ("HAITI", "Troops retake Carrefour plant held 3 years", "WASH. POST"),
+    ("US POLICY", "Trump signs bipartisan bill, 249–176", "GUARDIAN"),
+    ("ARGENTINA", "BHP, Lundin approve $1.7B copper project", "BHP"),
+    ("OIL", "Brent falls 2.5% to $92.94", "RIGZONE"),
+    ("MARKETS", "Nasdaq +0.3%, Dow −0.2% on Thursday", "NASDAQ"),
+    ("JAPAN", "Yen breaks 161; US–Japan FX talks", "TREASURY"),
+    ("ISRAEL", "Six MPs defect to back Eisenkot", "ANADOLU"),
+    ("LEBANON", "Hezbollah fans clash in Beirut, 2nd night", "GUARDIAN"),
+    ("IRAN", "Guards claim 1 tanker mined; US doubts", "REUTERS · CLAIM"),
+    ("MALAYSIA", "Court frees Muhyiddin of 1 sedition charge", "THE STAR"),
+    ("ETHIOPIA", "MPs back presidency overhaul; 11 regions", "WASH. POST"),
+    ("CHESS", "Sindarov leads 5–3 after Game 8 draw", "FIDE"),
 ]
+
+# v4: 29 stories only — the Tier B briefs (30–58) from v3 are removed.
+# The 13 non-duplicate bang-milidik briefs now live in BRIEFS above.
 
 # Numbers strip: (value, superscript ref, caption)
 NUMBERS = [
-    ("5", "1", "killed in Kyiv mall drone strike"),
+    ("5", "1", "killed in Kyiv drone strikes"),
     ("+2.05°C", "2", "November global heat above pre-industrial"),
     ("550→850", "3", "seats in India's enlarged lower house"),
     ("181,000", "4", "US jobless claims — lowest since 1969"),
@@ -1243,61 +1251,90 @@ NUMBERS = [
 
 def section_masthead(d, x, y, w):
     """Navy masthead band + red rule. Returns bottom y."""
-    h = 120
+    h = 100
     d.rectangle([x, y, x + w, y + h], fill=NAVY)
     # name line + counts line
-    f_name = F(SANSB, 13)
+    f_name = F(SANSB, 12)
     f_cnt = F(SANS, 11)
-    d.text((x + 12, y + 10), "THE WORLD IN ONE DAY", font=f_name, fill=CARD)
-    cnt = "29 SOURCED STORIES · 13 DRAWN SCENES · 16 IN BRIEF · ALL TIMES UTC"
-    d.text((x + w - 12 - tw(d, cnt, f_cnt), y + 11), cnt, font=f_cnt,
+    d.text((x + 12, y + 8), "THE WORLD IN ONE DAY", font=f_name, fill=CARD)
+    cnt = ("29 SOURCED STORIES · 13 DRAWN SCENES · 16 IN BRIEF · "
+           "13 REGIONS · ALL TIMES UTC")
+    d.text((x + w - 12 - tw(d, cnt, f_cnt), y + 9), cnt, font=f_cnt,
            fill=(200, 208, 220))
     # giant serif date title
-    f_title = F(SERIFB, 58)
-    d.text((x + 12, y + 30), "Thursday 3 December 2026", font=f_title,
+    f_title = F(SERIFB, 48)
+    d.text((x + 12, y + 24), "Thursday 3 December 2026", font=f_title,
            fill=CARD)
     # sub-line: the three leads + Clipper
-    f_sub = F(SANS, 12)
+    f_sub = F(SANS, 11)
     sub = ("Kyiv mall strike kills five · November crosses the 2°C mark · "
-           "India backs the 850-seat house · Europa Clipper flies past Earth")
-    d.text((x + 12, y + 98), sub, font=f_sub, fill=(190, 198, 212))
+           "India 850-seat plan advances · Europa Clipper flies past Earth")
+    d.text((x + 12, y + 80), sub, font=f_sub, fill=(190, 198, 212))
     d.rectangle([x, y + h, x + w, y + h + 4], fill=RED)
     return y + h + 4
 
 
 def section_ticker(d, x, y, w):
     """Black ticker band, auto-fitted. Returns bottom y."""
-    h = 24
+    h = 22
     d.rectangle([x, y, x + w, y + h], fill=DARK)
-    text = ("+++  KYIV MALL STRIKE KILLS 5  +++  NOVEMBER +2.05°C — EL NIÑO "
-            "STRONGEST SINCE 1950  +++  INDIA VOTES 177–65 FOR 850 SEATS  "
-            "+++  US JOBLESS CLAIMS 181,000  +++  NEPAL FLOOD 3,915  "
-            "+++  CLIPPER FLIES BY 20:14 UTC  +++")
-    f = fit_font(d, text, SANSB, 13, w - 16)
-    d.text((x + (w - tw(d, text, f)) / 2, y + 4), text, font=f, fill=CARD)
+    text = ("+++  KYIV MALL STRIKE KILLS 5  +++  NOVEMBER +2.05°C  +++  "
+            "INDIA 850-SEAT PLAN  +++  US JOBLESS 181,000  +++  NEPAL "
+            "FLOOD 3,915  +++  29 STORIES · 13 REGIONS  +++  CLIPPER "
+            "20:14 UTC  +++")
+    f = fit_font(d, text, SANSB, 12, w - 16)
+    d.text((x + (w - tw(d, text, f)) / 2, y + 3), text, font=f, fill=CARD)
     return y + h
 
 
 def section_numbers(d, x, y, w):
     """THURSDAY IN NUMBERS: 6 stats with superscript story refs."""
-    h = 56
+    h = 48
     # title block (two lines, left)
-    f_t = F(SANSB, 13)
-    d.text((x + 4, y + 8), "THURSDAY", font=f_t, fill=RED)
-    d.text((x + 4, y + 26), "IN NUMBERS", font=f_t, fill=RED)
+    f_t = F(SANSB, 12)
+    d.text((x + 4, y + 6), "THURSDAY", font=f_t, fill=RED)
+    d.text((x + 4, y + 22), "IN NUMBERS", font=f_t, fill=RED)
     x0 = x + 118
     col_w = (w - 118) / 6
     for i, (val, ref, cap) in enumerate(NUMBERS):
         cx = x0 + i * col_w
         if i:
-            d.line([cx - 4, y + 6, cx - 4, y + h - 6], fill=LGREY, width=1)
-        f_v = fit_font(d, val, DEJAB, 26, col_w - 22)
+            d.line([cx - 4, y + 5, cx - 4, y + h - 5], fill=LGREY, width=1)
+        f_v = fit_font(d, val, DEJAB, 22, col_w - 22)
         d.text((cx + 4, y + 2), val, font=f_v, fill=INK)
-        f_r = F(SANSB, 11)
+        f_r = F(SANSB, 10)
         d.text((cx + 4 + tw(d, val, f_v) + 2, y + 2), ref, font=f_r, fill=RED)
         f_c = F(SANS, 9)
         for j, ln in enumerate(wrap(d, cap, f_c, col_w - 10)):
-            d.text((cx + 4, y + 32 + j * 11), ln, font=f_c, fill=GREY)
+            d.text((cx + 4, y + 27 + j * 11), ln, font=f_c, fill=GREY)
+    d.line([x, y + h, x + w, y + h], fill=LGREY, width=1)
+    return y + h
+
+
+def section_utc(d, x, y, w):
+    """THURSDAY IN UTC: timeline strip under the numbers strip. Only
+    timed events with a verified UTC hour are shown: 12:14 KMVA confirms
+    the Kyiv toll at 5; 13:30 the weekly US jobless claims release
+    (8:30 ET); 20:14 the Clipper flyby. Returns bottom y."""
+    h = 24
+    d.rectangle([x, y, x + w, y + h], fill=(232, 236, 242))
+    f_h = F(SANSB, 10)
+    head = "THURSDAY IN UTC"
+    d.text((x + 8, y + 5), head, font=f_h, fill=RED)
+    f_t = F(SANS, 10)
+    items = [("12:14", "KMVA confirms Kyiv toll 5"),
+             ("13:30", "US jobless 181,000 released"),
+             ("20:14", "Clipper flies past Earth")]
+    tx = x + 8 + tw(d, head, f_h) + 18
+    f_b = F(SANSB, 10)
+    for i, (tm, ev) in enumerate(items):
+        d.text((tx, y + 5), tm, font=f_b, fill=NAVY)
+        tx += tw(d, tm, f_b) + 5
+        d.text((tx, y + 5), ev, font=f_t, fill=INK)
+        tx += tw(d, ev, f_t)
+        if i < len(items) - 1:
+            d.text((tx, y + 5), "  ·  ", font=f_t, fill=GREY)
+            tx += tw(d, "  ·  ", f_t)
     d.line([x, y + h, x + w, y + h], fill=LGREY, width=1)
     return y + h
 
@@ -1307,7 +1344,7 @@ def lead_card(img, d, x, y, w, h, item):
     WHY IT MATTERS + sources/chip."""
     num, kicker, headline, body, why, ribbon_t, sources, chip_t, fn = item
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=LGREY, width=1)
-    sh = 88
+    sh = 68
     img.paste(_scene_box(w - 2, sh, fn), (x + 1, y + 1))
     badge(d, x + 18, y + 18, num, r=13)
     ribbon(d, x + w - 6, y + 8, ribbon_t, h=18, font_size=10)
@@ -1321,7 +1358,7 @@ def lead_card(img, d, x, y, w, h, item):
         cy += 21
     cy += 1
     f_b = F(SANS, 11)
-    for ln in wrap(d, body, f_b, w - 20)[:3]:
+    for ln in wrap(d, body, f_b, w - 20)[:2]:
         d.text((x + 10, cy), ln, font=f_b, fill=(50, 50, 50))
         cy += 13
     cy += 2
@@ -1330,9 +1367,10 @@ def lead_card(img, d, x, y, w, h, item):
     for ln in why_lines:
         d.text((x + 10, cy), ln, font=f_w, fill=(90, 40, 40))
         cy += 13
-    # footer: sources left, chip right
+    # footer: sources left, chip right — every source line carries the
+    # "3 Dec ·" prefix (top-1 grammar).
     f_s = F(SANS, 9)
-    d.text((x + 10, y + h - 20), sources, font=f_s, fill=GREY)
+    d.text((x + 10, y + h - 20), "3 Dec · " + sources, font=f_s, fill=GREY)
     chip(d, x + w - 10, y + h - 22, chip_t, h=15, font_size=8)
     return y + h
 
@@ -1342,7 +1380,7 @@ def grid_card(img, d, x, y, w, h, item):
     deck + sources/chip."""
     num, kicker, headline, deck, ribbon_t, sources, chip_t, fn = item
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=LGREY, width=1)
-    sh = 46
+    sh = 40
     img.paste(_scene_box(w - 2, sh, fn), (x + 1, y + 1))
     badge(d, x + 15, y + 15, num, r=10)
     ribbon(d, x + w - 4, y + 6, ribbon_t, h=15, font_size=8)
@@ -1364,15 +1402,52 @@ def grid_card(img, d, x, y, w, h, item):
         d.text((x + 8, cy), ln, font=f_d, fill=(60, 60, 60))
         cy += 11
     f_s = F(SANS, 8)
-    d.text((x + 8, y + h - 16), sources, font=f_s, fill=GREY)
+    d.text((x + 8, y + h - 16), "3 Dec · " + sources, font=f_s, fill=GREY)
     chip(d, x + w - 8, y + h - 18, chip_t, h=13, font_size=7)
     return y + h
 
 
-def section_bottom(d, x, y, w, h):
-    """Bottom zone: pin map (left) + ALSO 16 briefs in two columns (right)."""
-    # --- map panel (left, 308 wide) ---
-    mw = 308
+def _brief_grid(d, x, y, w, h, briefs, start_num, ncols, title, right_label,
+                font_start=10.0, font_min=8.0, badge_r=8):
+    """Title + numbered brief rows in ncols columns. Rows are single-line;
+    font shrinks before ever truncating, so the full brief text shows."""
+    f_t = F(SANSB, 11)
+    d.text((x, y), title, font=f_t, fill=INK)
+    d.text((x + w - tw(d, right_label, f_t), y), right_label, font=f_t,
+           fill=RED)
+    nrows = (len(briefs) + ncols - 1) // ncols
+    col_w = (w - (ncols - 1) * 16) / ncols
+    row_h = (h - 22) / nrows
+    f_cat = F(SANSB, 9)
+    f_src = F(SANS, 8)
+    for i, (cat, text, src) in enumerate(briefs):
+        col = i // nrows
+        row = i % nrows
+        bx = x + col * (col_w + 16)
+        by = y + 20 + row * row_h
+        badge(d, bx + badge_r, by + 5, start_num + i, r=badge_r)
+        tx = bx + 2 * badge_r + 4
+        d.text((tx, by), cat, font=f_cat, fill=RED)
+        cat_w = tw(d, cat, f_cat)
+        # every brief source carries the "3 Dec ·" prefix (top-1 grammar)
+        src = "3 Dec · " + src
+        src_w = tw(d, src, f_src)
+        avail = col_w - (tx - bx) - cat_w - 8 - src_w - 6
+        f_t2 = F(SANS, font_start)
+        _bs = float(font_start)
+        while tw(d, text, f_t2) > avail and _bs > font_min:
+            _bs -= 0.5
+            f_t2 = F(SANS, _bs)
+        d.text((tx + cat_w + 6, by), text, font=f_t2, fill=INK)
+        d.text((bx + col_w - src_w, by + 1), src, font=f_src, fill=GREY)
+    return y + h
+
+
+def section_bottom_a(d, x, y, w, h):
+    """Bottom tier: pin map (left) + ALSO 16 briefs (right, bang-milidik
+    set). Map narrowed so the ALSO columns have room for the "3 Dec ·"
+    source prefix; brief font may shrink to 7.5 before truncating."""
+    mw = 292
     f_t = F(SANSB, 11)
     d.text((x, y), "THE DAY ON THE MAP", font=f_t, fill=INK)
     pins_txt = "PINS 1–13"
@@ -1387,76 +1462,48 @@ def section_bottom(d, x, y, w, h):
     for ln in wrap(d, cap, f_c, mw):
         d.text((x, cy), ln, font=f_c, fill=GREY)
         cy += 11
-    # --- ALSO panel (right) ---
     ax = x + mw + 12
     aw = w - mw - 12
-    d.text((ax, y), "ALSO ON THURSDAY 3 DECEMBER", font=f_t, fill=INK)
-    more = "16 MORE STORIES · ALL SOURCED"
-    d.text((ax + aw - tw(d, more, f_t), y), more, font=f_t, fill=RED)
-    # two columns of 8 briefs
-    col_w = (aw - 16) / 2
-    row_h = (h - 22) / 8
-    f_cat = F(SANSB, 9)
-    f_txt = F(SANS, 10)
-    f_src = F(SANS, 8)
-    for i, (cat, text, src) in enumerate(BRIEFS):
-        col = i // 8
-        row = i % 8
-        bx = ax + col * (col_w + 16)
-        by = y + 20 + row * row_h
-        # brief number 14-29: small navy badge, same style as scene badges
-        badge(d, bx + 8, by + 5, 14 + i, r=8)
-        tx = bx + 20
-        d.text((tx, by), cat, font=f_cat, fill=RED)
-        cat_w = tw(d, cat, f_cat)
-        # text fits between category and source; shrink font before
-        # ever truncating, so the full brief text always shows
-        src_w = tw(d, src, f_src)
-        avail = col_w - 20 - cat_w - 8 - src_w - 6
-        f_t2 = f_txt
-        _bs = 10.0
-        while tw(d, text, f_t2) > avail and _bs > 8.0:
-            _bs -= 0.5
-            f_t2 = F(SANS, _bs)
-        shown = text
-        d.text((tx + cat_w + 6, by), shown, font=f_t2, fill=INK)
-        d.text((bx + col_w - src_w, by + 1), src, font=f_src, fill=GREY)
-        if row < 7:
-            d.line([bx, by + row_h - 5, bx + col_w, by + row_h - 5],
-                   fill=(228, 224, 212), width=1)
+    _brief_grid(d, ax, y, aw, h, BRIEFS, 14, 2,
+                "ALSO ON THURSDAY 3 DECEMBER",
+                "16 MORE STORIES · ALL SOURCED",
+                font_start=10.0, font_min=7.5)
     return y + h
 
 
 def section_datecheck(d, x, y, w):
-    """Red-outlined DATE CHECK strip. Returns bottom y."""
-    h = 34
-    d.rectangle([x, y, x + w, y + h], outline=RED, width=2)
+    """Orange DATE CHECK band: every item carries its own date, so
+    nothing stale is counted as 3 December news. One row. Returns
+    bottom y."""
+    h = 28
+    d.rectangle([x, y, x + w, y + h], fill=(214, 96, 24))
     f_h = F(SANSB, 10)
     head = "DATE CHECK — NOT 3 DECEMBER: "
     head_w = tw(d, head, f_h)
-    d.text((x + 8, y + 5), head, font=f_h, fill=RED)
+    d.text((x + 8, y + 7), head, font=f_h, fill=(255, 255, 255))
     f_t = F(SANS, 10)
-    txt = ("Kyiv's 24 dead fell in Wednesday's strikes (2 Dec), not counted "
-           "above; Ukraine's 25-dead tally likewise covers 2 Dec. November's "
-           "+2.05°C is a monthly figure released on 3 Dec. Ituri's 50,000 were "
-           "displaced since 19 Nov (OCHA, 1 Dec). Buffett died 1 Dec, not counted.")
-    # greedy two-line fill: line 1 shares its row with the head, line 2 full
-    words = txt.split(" ")
-    l1, l2, target = "", "", 1
-    for wd in words:
-        if target == 1:
-            t = f"{l1} {wd}".strip()
-            if tw(d, t, f_t) <= w - 16 - head_w:
-                l1 = t
-            else:
-                target = 2
-                l2 = wd
-        else:
-            t = f"{l2} {wd}".strip()
-            if tw(d, t, f_t) <= w - 16:
-                l2 = t
-    d.text((x + 8 + head_w, y + 5), l1, font=f_t, fill=INK)
-    d.text((x + 8, y + 19), l2, font=f_t, fill=INK)
+    txt = ("29 Nov Spain vote · 30 Nov Duterte trial · 1 Dec Estonia "
+           "crossings shut · 2 Dec Kyiv blast · MLB lockout — none of "
+           "these is 3 December.")
+    d.text((x + 8 + head_w, y + 7), txt, font=f_t, fill=(255, 255, 255))
+    return y + h
+
+
+def section_excluded(d, x, y, w):
+    """Separate EXCLUDED strip (red outline): items that look like 3 Dec
+    news but are not — none of them appears as a story on this page.
+    One row. Returns bottom y."""
+    h = 26
+    d.rectangle([x, y, x + w, y + h], outline=RED, width=2)
+    f_h = F(SANSB, 10)
+    head = "EXCLUDED — "
+    head_w = tw(d, head, f_h)
+    d.text((x + 8, y + 6), head, font=f_h, fill=RED)
+    f_t = F(SANS, 10)
+    txt = ("Ituri ~50,000 since 19 Nov · Sri Lanka 355 flood dead, "
+           "Dec 2025 · IRGC 5-tanker claim, 1 Dec — none of these is "
+           "3 December.")
+    d.text((x + 8 + head_w, y + 6), txt, font=f_t, fill=INK)
     return y + h
 
 
@@ -1464,12 +1511,13 @@ def section_footer(d, x, y, w):
     """Anchoring line + drawn note + status legend."""
     f_a = F(SANS, 10)
     line1 = ("All stories above are anchored to Thursday 3 December 2026, UTC. "
-             "Scenes are drawn, not photographs.")
+             "Scenes are drawn, not photographs. 29 stories, 13 regions.")
     d.text((x, y), line1, font=f_a, fill=INK)
     f_l = F(SANSB, 9)
     line2 = ("CONFIRMED 2+ OUTLETS  ·  OFFICIAL AGENCY / DATA  ·  REPORTED "
              "AID / LOCAL TALLY  ·  TONIGHT SPACE EVENT")
-    d.text((x, y + 15), line2, font=f_l, fill=GREY)
+    d.text((x, y + 12), line2, font=f_l, fill=GREY)
+    return y + 22
 
 
 def render():
@@ -1482,10 +1530,12 @@ def render():
     y = section_ticker(d, x, y, w)
     y += 4
     y = section_numbers(d, x, y, w)
+    y += 4
+    y = section_utc(d, x, y, w)
     y += 6
     # lead row: Kyiv widest (344), Climate 312, India 312
     lead_y = y
-    lead_h = 254
+    lead_h = 212
     widths = [344, 312, 312]
     lx = x
     for item, lw in zip(LEADS, widths):
@@ -1495,18 +1545,23 @@ def render():
     # grid: 5 cols x 2 rows
     grid_y = y
     gw = (w - 4 * 7) // 5
-    gh = 132
+    gh = 130
     for i, item in enumerate(GRID):
         col, row = i % 5, i // 5
         gx = x + col * (gw + 7)
         gy = grid_y + row * (gh + 6)
         grid_card(img, d, gx, gy, gw, gh, item)
     y = grid_y + 2 * gh + 6 + 8
-    y = section_bottom(d, x, y, w, 182)
+    y = section_bottom_a(d, x, y, w, 214)
     y += 6
     y = section_datecheck(d, x, y, w)
-    y += 6
-    section_footer(d, x, y, w)
+    y += 4
+    y = section_excluded(d, x, y, w)
+    y += 4
+    y = section_footer(d, x, y, w)
+    total = len(LEADS) + len(GRID) + len(BRIEFS)
+    print("render: bottom y =", y, "| stories:", total, "=", len(LEADS),
+          "leads +", len(GRID), "grid +", len(BRIEFS), "briefs")
     img.save(OUT, "PNG")
     return OUT
 
